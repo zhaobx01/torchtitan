@@ -1,0 +1,2 @@
+# Static base constraints (HCU preinstalled torch/triton/flash_attn/torchvision/torchaudio/apex
+# are pinned dynamically at runtime by dcu_adapt/scripts/setup_env.sh from the active container image).

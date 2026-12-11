@@ -1,0 +1,8 @@
+# Cloned upstream TorchTitan repo, venvs, runtime outputs, datasets, and caches
+torchtitan-v0.4.0/
+.venv*/
+dcu_adapt/results/
+*.jsonl
+__pycache__/
+*.pyc
+.pytest_cache/

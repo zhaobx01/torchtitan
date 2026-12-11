@@ -1,0 +1,39 @@
+# ==============================================================================
+# TorchTitan v0.4.0 missing Python dependencies for Hygon DCU base image
+# Base image: Hygon PyTorch + DTK (preinstalled torch/triton/flash_attn/apex)
+# ==============================================================================
+
+# --- Layer 1: Missing runtime dependencies declared by preinstalled torch / torchvision / flash_attn ---
+typing-extensions>=4.13.0
+filelock
+setuptools>=77.0.3
+sympy>=1.13.3
+networkx>=2.5.1
+jinja2
+fsspec>=0.8.5
+numpy
+pillow!=8.3.*,>=5.3.0
+einops
+packaging
+wheel
+pyyaml
+optree>=0.13.0
+opt-einsum>=3.3
+
+# --- Layer 2: TorchTitan v0.4.0 requirements.txt (excluding NVIDIA-specific attn-gym[linear,cudnn]) ---
+grain==0.2.18
+datasets>=3.6.0,<4.8.0
+pyarrow<26
+tensorboard
+wandb
+tokenizers>=0.15.0
+renderers==0.1.12
+safetensors
+spmd_types==0.3.1
+torch_remat==0.2.2
+torch_checkpointing==0.1.1
+
+# --- Layer 3: Official test dependencies (from requirements-dev.txt, excluding lint-only tools) ---
+pytest==7.3.2
+expecttest>=0.2.0
+transformers
