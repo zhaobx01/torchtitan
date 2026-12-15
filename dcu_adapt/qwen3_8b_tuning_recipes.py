@@ -651,6 +651,20 @@ def T_opt_B_g120(seq_len: int | None = None) -> Trainer.Config:
     )
 
 
+def T_probe_g120_nore(seq_len: int | None = None) -> Trainer.Config:
+    """Isolation probe: T_opt_B_g120 with fsdp_reshard=never, everything else identical.
+
+    Single-variable A/B against T_opt_B_g120, used to separate the cost of
+    reshard_after_forward from the cost of the per-step allocator retries.
+    """
+    return _build_tuning_config(
+        case_name="T_probe_g120_nore",
+        tp=2, dp_shard=-1, enable_sp=True, fsdp_reshard="never",
+        tokens_per_mb_per_dp=10240, global_tokens_per_step=245760,
+        chunked_loss=False, **_TRACK_B_COMMON,
+    )
+
+
 def T_opt_B_peak_g128(seq_len: int | None = None) -> Trainer.Config:
     return _build_tuning_config(
         case_name="T_opt_B_peak_g128",
