@@ -6,3 +6,7 @@ dcu_adapt/results/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# DeepSeek-V3 benchmark and profiling outputs
+dcu_adapt/deepseek_v3/results/
+dcu_adapt/deepseek_v3/tuning/results/
